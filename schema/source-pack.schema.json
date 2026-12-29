@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/X2ISPANDA/LittleBiDen-Source/HEAD/schema/source-pack.schema.json",
+  "title": "小壁登源包（Source Pack v1）",
+  "description": "小壁登（LittleBiDen）壁纸源包的 JSON Schema。软件仅将源包作为不可信数据解析；最终校验以软件“查看校验结果”为准。",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "version", "sources"],
+  "properties": {
+    "schema_version": {
+      "description": "规范版本，目前固定为 1。",
+      "const": 1
+    },
+    "id": {
+      "description": "包的唯一标识：小写字母、数字、- 或 _，2–64 个字符。",
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{2,64}$"
+    },
+    "name": {
+      "description": "包显示名，1–80 个字符（去除首尾空白后不能为空）。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "\\S"
+    },
+    "version": {
+      "description": "版本字符串，1–40 个字符；建议日期式（2026.12.29）或语义化版本（1.1.0）。内容变化时请同时修改版本。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "\\S"
+    },
+    "description": {
+      "description": "包描述，最多 500 个字符。",
+      "type": "string",
+      "maxLength": 500
+    },
+    "homepage": {
+      "description": "包主页，必须是带主机名的 http/https 地址，最多 300 字节（留空可省略）。",
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^\\s/?#]+"
+    },
+    "license": {
+      "description": "许可证标识，最多 40 个字符，例如 CC0-1.0。",
+      "type": "string",
+      "maxLength": 40
+    },
+    "updated_at": {
+      "description": "更新日期，最多 40 个字符，建议 YYYY-MM-DD。",
+      "type": "string",
+      "maxLength": 40
+    },
+    "sources": {
+      "description": "壁纸源列表，1–500 个条目；非法条目会被跳过并列入校验结果。",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/source" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "title": "壁纸源条目",
+      "type": "object",
+      "required": ["id", "name", "url", "method"],
+      "properties": {
+        "id": {
+          "description": "源标识：小写字母、数字、- 或 _，1–64 个字符；包内唯一，重复时保留第一条。",
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,64}$"
+        },
+        "name": {
+          "description": "显示名，1–80 个字符（去除首尾空白后不能为空）。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "url": {
+          "description": "源地址：必须是带主机名的 http/https 地址，最多 2048 字节。direct 指向图片（或含图片的 HTML 页面）；json 指向返回 JSON 的 API。",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^\\s/?#]+"
+        },
+        "method": {
+          "description": "解析方式：direct（地址直接返回图片）或 json（从 JSON 中按 json_path 取图片地址）。不区分大小写，软件会转为小写。",
+          "enum": ["direct", "json"]
+        },
+        "json_path": {
+          "description": "点分路径，如 data.0.path、results.0.url；method 为 json 时必填，最多 300 个字符；method 为 direct 时忽略。",
+          "type": "string",
+          "maxLength": 300
+        },
+        "group": {
+          "description": "分组名，最多 40 个字符；缺省或空串时为 Default。",
+          "type": "string",
+          "maxLength": 40
+        },
+        "tags": {
+          "description": "标签，最多 10 个，每个最多 40 个字符；空字符串项会被忽略。",
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "nsfw": {
+          "description": "是否 NSFW；默认 false。为 true 时默认隐藏，需在设置中开启“显示 NSFW 源”后才显示。",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "源说明，最多 200 个字符。",
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "if": {
+        "properties": { "method": { "const": "json" } },
+        "required": ["method"]
+      },
+      "then": {
+        "required": ["json_path"],
+        "properties": {
+          "json_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  }
+}

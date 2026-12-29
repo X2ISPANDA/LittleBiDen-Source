@@ -1,0 +1,98 @@
+{
+  "$schema": "./schema/source-pack.schema.json",
+  "schema_version": 1,
+  "id": "littlebiden-official",
+  "name": "小壁登官方源",
+  "version": "2026.12.29",
+  "description": "小壁登官方壁纸源包：精选可直接访问的风景、必应每日、4K 自然风光与二次元插画源，全部为安全内容（SFW），包含直链与 JSON API 两种取图方式。",
+  "homepage": "https://github.com/X2ISPANDA/LittleBiDen-Source",
+  "license": "CC0-1.0",
+  "updated_at": "2026-12-29",
+  "sources": [
+    {
+      "id": "picsum",
+      "name": "Picsum Photos",
+      "url": "https://picsum.photos/1920/1080",
+      "method": "direct",
+      "group": "风景",
+      "tags": ["风景", "摄影"],
+      "nsfw": false,
+      "description": "随机摄影图片（1920×1080，直链）"
+    },
+    {
+      "id": "bing-daily",
+      "name": "必应每日壁纸",
+      "url": "https://api.xygeng.cn/bing/",
+      "method": "json",
+      "json_path": "data.url",
+      "group": "风景",
+      "tags": ["风景", "每日", "摄影"],
+      "nsfw": false,
+      "description": "必应每日壁纸（1920×1080，经第三方 JSON 接口获取）"
+    },
+    {
+      "id": "fengjing-4k",
+      "name": "4K 自然风光",
+      "url": "https://tu.ltyuanfang.cn/api/fengjing.php",
+      "method": "direct",
+      "group": "风景",
+      "tags": ["风景", "4K"],
+      "nsfw": false,
+      "description": "随机 4K 自然风景壁纸（3840×2160，直链）"
+    },
+    {
+      "id": "dmoe-anime",
+      "name": "动漫壁纸 · dmoe",
+      "url": "https://www.dmoe.cc/random.php",
+      "method": "direct",
+      "group": "二次元",
+      "tags": ["二次元", "动漫"],
+      "nsfw": false,
+      "description": "随机二次元动漫壁纸（2048×1152，直链）"
+    },
+    {
+      "id": "nekos-best-neko",
+      "name": "Nekos.best · 猫娘",
+      "url": "https://nekos.best/api/v2/neko",
+      "method": "json",
+      "json_path": "results.0.url",
+      "group": "二次元",
+      "tags": ["二次元", "插画"],
+      "nsfw": false,
+      "description": "Nekos.best 随机猫娘插画（JSON API）"
+    },
+    {
+      "id": "nekos-best-waifu",
+      "name": "Nekos.best · 动漫少女",
+      "url": "https://nekos.best/api/v2/waifu",
+      "method": "json",
+      "json_path": "results.0.url",
+      "group": "二次元",
+      "tags": ["二次元", "插画"],
+      "nsfw": false,
+      "description": "Nekos.best 随机动漫少女插画（JSON API）"
+    },
+    {
+      "id": "nekos-best-kitsune",
+      "name": "Nekos.best · 狐娘",
+      "url": "https://nekos.best/api/v2/kitsune",
+      "method": "json",
+      "json_path": "results.0.url",
+      "group": "二次元",
+      "tags": ["二次元", "插画"],
+      "nsfw": false,
+      "description": "Nekos.best 随机狐娘插画（JSON API）"
+    },
+    {
+      "id": "nekos-best-husbando",
+      "name": "Nekos.best · 帅哥",
+      "url": "https://nekos.best/api/v2/husbando",
+      "method": "json",
+      "json_path": "results.0.url",
+      "group": "二次元",
+      "tags": ["二次元", "插画"],
+      "nsfw": false,
+      "description": "Nekos.best 随机男性角色插画（JSON API）"
+    }
+  ]
+}

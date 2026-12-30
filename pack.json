@@ -3,11 +3,11 @@
   "schema_version": 1,
   "id": "littlebiden-official",
   "name": "小壁登官方源",
-  "version": "2026.12.29.2",
-  "description": "小壁登官方壁纸源包：精选可直接访问的风景、必应每日、4K 自然风光与二次元插画源（nsfw: false），并收录 Yande.re、NekosAPI、Purrbot 等 NSFW 源（nsfw: true，默认隐藏，开启“显示 NSFW 源”后可见）；包含直链与 JSON API 两种取图方式。",
+  "version": "2026.12.30.1",
+  "description": "小壁登官方壁纸源包：精选可直接访问的风景、必应每日、4K 自然风光与二次元插画源（nsfw: false），并收录 Yande.re、e621、Danbooru、AIBooru、Wallhaven、NekosAPI、Purrbot 等 NSFW 源（nsfw: true，默认隐藏，开启“显示 NSFW 源”后可见）；包含直链与 JSON API 两种取图方式。",
   "homepage": "https://github.com/X2ISPANDA/LittleBiDen-Source",
   "license": "CC0-1.0",
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "sources": [
     {
       "id": "picsum",
@@ -104,6 +104,61 @@
       "tags": ["NSFW", "二次元", "插画"],
       "nsfw": true,
       "description": "Yande.re 随机 explicit 插画（全尺寸 JPEG，画质高；直连困难时需开启代理）"
+    },
+    {
+      "id": "nsfw-e621",
+      "name": "e621 · 兽向插画",
+      "url": "https://e621.net/posts.json?tags=rating%3Aexplicit+type%3Ajpg+order%3Arandom+-young+-young_anthro+-young_female+-young_male+-cub+-child&limit=1",
+      "method": "json",
+      "json_path": "0.files.original.url",
+      "group": "NSFW",
+      "tags": ["NSFW", "兽向", "插画"],
+      "nsfw": true,
+      "description": "e621 随机 explicit 兽向插画（JPEG，已排除未成年相关标签；直连困难时需开启代理）"
+    },
+    {
+      "id": "nsfw-e621-gif",
+      "name": "e621 · 兽向动图",
+      "url": "https://e621.net/posts.json?tags=rating%3Aexplicit+type%3Agif+order%3Arandom+-young+-young_anthro+-young_female+-young_male+-cub+-child&limit=1",
+      "method": "json",
+      "json_path": "0.files.original.url",
+      "group": "NSFW",
+      "tags": ["NSFW", "兽向", "动图"],
+      "nsfw": true,
+      "description": "e621 随机 explicit 兽向动图（GIF 动图壁纸，已排除未成年相关标签；直连困难时需开启代理）"
+    },
+    {
+      "id": "nsfw-danbooru",
+      "name": "Danbooru · 动漫插画",
+      "url": "https://danbooru.donmai.us/posts/random.json?tags=rating%3Aexplicit+filetype%3Ajpg+status%3Aactive+-loli+-shota",
+      "method": "json",
+      "json_path": "file_url",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "插画"],
+      "nsfw": true,
+      "description": "Danbooru 随机 explicit 动漫插画（JPEG，仅正常帖子并排除 loli/shota 标签；直连困难时需开启代理）"
+    },
+    {
+      "id": "nsfw-aibooru",
+      "name": "AIBooru · AI 绘插画",
+      "url": "https://aibooru.online/posts/random.json?tags=rating%3Aexplicit+status%3Aactive+-loli+-shota",
+      "method": "json",
+      "json_path": "file_url",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "AI 绘图"],
+      "nsfw": true,
+      "description": "AIBooru 随机 explicit AI 绘插画（JPG/PNG/WebP 自动转 JPEG；排除 loli/shota 标签；直连困难时需开启代理）"
+    },
+    {
+      "id": "nsfw-wallhaven-sketchy",
+      "name": "Wallhaven · 动漫擦边壁纸",
+      "url": "https://wallhaven.cc/api/v1/search?categories=010&purity=010&sorting=random&page=1",
+      "method": "json",
+      "json_path": "data.0.path",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "壁纸"],
+      "nsfw": true,
+      "description": "Wallhaven 随机 sketchy（擦边，非露骨）动漫壁纸（高分辨率 JPEG/PNG；直连困难时需开启代理）"
     },
     {
       "id": "nsfw-nekosapi",
@@ -205,6 +260,39 @@
       "description": "NekosAPI explicit 插画：金发（标签 blonde_hair）"
     },
     {
+      "id": "nsfw-nekosapi-yuri",
+      "name": "NekosAPI · 百合",
+      "url": "https://api.nekosapi.com/v4/images/random?rating=explicit&limit=1&tags=yuri",
+      "method": "json",
+      "json_path": "0.url",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "百合"],
+      "nsfw": true,
+      "description": "NekosAPI explicit 插画：百合（标签 yuri，WebP，软件会自动转为 JPEG 保存）"
+    },
+    {
+      "id": "nsfw-nekosapi-bunny-girl",
+      "name": "NekosAPI · 兔女郎",
+      "url": "https://api.nekosapi.com/v4/images/random?rating=explicit&limit=1&tags=bunny_girl",
+      "method": "json",
+      "json_path": "0.url",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "兔女郎"],
+      "nsfw": true,
+      "description": "NekosAPI explicit 插画：兔女郎（标签 bunny_girl）"
+    },
+    {
+      "id": "nsfw-nekosapi-dress",
+      "name": "NekosAPI · 连衣裙",
+      "url": "https://api.nekosapi.com/v4/images/random?rating=explicit&limit=1&tags=dress",
+      "method": "json",
+      "json_path": "0.url",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "连衣裙"],
+      "nsfw": true,
+      "description": "NekosAPI explicit 插画：连衣裙（标签 dress）"
+    },
+    {
       "id": "nsfw-purrbot-neko",
       "name": "Purrbot · 猫娘",
       "url": "https://api.purrbot.site/v2/img/nsfw/neko/img",
@@ -224,7 +312,7 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 猫娘动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 猫娘动图（GIF 动图壁纸，直连可用）"
     },
     {
       "id": "nsfw-purrbot-yuri-gif",
@@ -235,7 +323,7 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 百合动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 百合动图（GIF 动图壁纸，直连可用）"
     },
     {
       "id": "nsfw-purrbot-yaoi-gif",
@@ -246,7 +334,7 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 耽美动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 耽美动图（GIF 动图壁纸，直连可用）"
     },
     {
       "id": "nsfw-purrbot-blowjob-gif",
@@ -257,7 +345,7 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 口交动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 口交动图（GIF 动图壁纸，直连可用）"
     },
     {
       "id": "nsfw-purrbot-cum-gif",
@@ -268,7 +356,7 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 射精动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 射精动图（GIF 动图壁纸，直连可用）"
     },
     {
       "id": "nsfw-purrbot-fuck-gif",
@@ -279,7 +367,7 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 性爱动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 性爱动图（GIF 动图壁纸，直连可用）"
     },
     {
       "id": "nsfw-purrbot-anal-gif",
@@ -290,7 +378,7 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 后庭动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 后庭动图（GIF 动图壁纸，直连可用）"
     },
     {
       "id": "nsfw-purrbot-pussylick-gif",
@@ -301,7 +389,7 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 舔阴动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 舔阴动图（GIF 动图壁纸，直连可用）"
     },
     {
       "id": "nsfw-purrbot-solo-gif",
@@ -312,7 +400,62 @@
       "group": "NSFW",
       "tags": ["NSFW", "二次元", "动图"],
       "nsfw": true,
-      "description": "Purrbot 随机 NSFW 自慰动图（GIF，仅首帧生效，直连可用）"
+      "description": "Purrbot 随机 NSFW 自慰动图（GIF 动图壁纸，直连可用）"
+    },
+    {
+      "id": "nsfw-purrbot-spank-gif",
+      "name": "Purrbot · 打屁股动图",
+      "url": "https://api.purrbot.site/v2/img/nsfw/spank/gif",
+      "method": "json",
+      "json_path": "link",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "动图"],
+      "nsfw": true,
+      "description": "Purrbot 随机 NSFW 打屁股动图（GIF 动图壁纸，直连可用）"
+    },
+    {
+      "id": "nsfw-purrbot-solo-male-gif",
+      "name": "Purrbot · 男性自慰动图",
+      "url": "https://api.purrbot.site/v2/img/nsfw/solo_male/gif",
+      "method": "json",
+      "json_path": "link",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "动图"],
+      "nsfw": true,
+      "description": "Purrbot 随机 NSFW 男性自慰动图（GIF 动图壁纸，直连可用）"
+    },
+    {
+      "id": "nsfw-purrbot-threesome-fff-gif",
+      "name": "Purrbot · 三人行（女女女）动图",
+      "url": "https://api.purrbot.site/v2/img/nsfw/threesome_fff/gif",
+      "method": "json",
+      "json_path": "link",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "动图"],
+      "nsfw": true,
+      "description": "Purrbot 随机 NSFW 三人行（女女女）动图（GIF 动图壁纸，直连可用）"
+    },
+    {
+      "id": "nsfw-purrbot-threesome-ffm-gif",
+      "name": "Purrbot · 三人行（女女男）动图",
+      "url": "https://api.purrbot.site/v2/img/nsfw/threesome_ffm/gif",
+      "method": "json",
+      "json_path": "link",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "动图"],
+      "nsfw": true,
+      "description": "Purrbot 随机 NSFW 三人行（女女男）动图（GIF 动图壁纸，直连可用）"
+    },
+    {
+      "id": "nsfw-purrbot-threesome-mmf-gif",
+      "name": "Purrbot · 三人行（男女男）动图",
+      "url": "https://api.purrbot.site/v2/img/nsfw/threesome_mmf/gif",
+      "method": "json",
+      "json_path": "link",
+      "group": "NSFW",
+      "tags": ["NSFW", "二次元", "动图"],
+      "nsfw": true,
+      "description": "Purrbot 随机 NSFW 三人行（男女男）动图（GIF 动图壁纸，直连可用）"
     }
   ]
 }

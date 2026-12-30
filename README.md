@@ -27,13 +27,17 @@
 | 二次元 | 动漫壁纸 · dmoe | direct | 随机二次元动漫壁纸 2048×1152 |
 | 二次元 | Nekos.best · 猫娘 / 动漫少女 / 狐娘 / 帅哥 | json（`results.0.url`） | 随机二次元插画 |
 
-另有 20 个 `nsfw: true` 的成人内容源（分组 `NSFW`），**默认隐藏**，需在软件中打开"显示 NSFW 源"（主页提示条或设置）后才会出现。旧的 waifu.im 接口已停止服务，故改用以下可用接口：
+另有 33 个 `nsfw: true` 的成人/擦边内容源（分组 `NSFW`），**默认隐藏**，需在软件中打开"显示 NSFW 源"（主页提示条或设置）后才会出现。旧的 waifu.im 接口已停止服务，故改用以下可用接口：
 
 | 分组 | 源 | 方式 | 说明 |
 | --- | --- | --- | --- |
 | NSFW | Yande.re · 福利图 | json（`0.jpeg_url`） | 随机 explicit 插画，全尺寸 JPEG（直连困难时需代理） |
-| NSFW | NekosAPI · 福利随机 / 女仆 / 猫娘 / 眼镜娘 / 泳装 / 制服 / 巨乳 / 私处 / 金发 | json（`0.url`） | 随机 explicit 插画（WebP，小壁登 0.1.3+ 会自动转为 JPEG 保存） |
-| NSFW | Purrbot · 猫娘（JPEG）及 9 个动图分类（猫娘 / 百合 / 耽美 / 口交 / 射精 / 性爱 / 后庭 / 舔阴 / 自慰） | json（`link`） | 随机 NSFW 插画或动图（GIF 仅首帧生效，直连可用） |
+| NSFW | e621 · 兽向插画 / 兽向动图 | json（`0.files.original.url`） | 随机 explicit 兽向插画（JPEG）或动图（GIF）；查询已排除未成年相关标签（直连困难时需代理） |
+| NSFW | Danbooru · 动漫插画 | json（`file_url`） | 随机 explicit 动漫插画（JPEG，仅正常帖子并排除 loli/shota 标签；直连困难时需代理） |
+| NSFW | AIBooru · AI 绘插画 | json（`file_url`） | 随机 explicit AI 绘插画（JPG/PNG/WebP 自动转 JPEG；排除 loli/shota 标签；直连困难时需代理） |
+| NSFW | Wallhaven · 动漫擦边壁纸 | json（`data.0.path`） | 随机 sketchy（擦边，非露骨）动漫壁纸（高分辨率 JPEG/PNG；直连困难时需代理） |
+| NSFW | NekosAPI · 福利随机 / 女仆 / 猫娘 / 眼镜娘 / 泳装 / 制服 / 巨乳 / 私处 / 金发 / 百合 / 兔女郎 / 连衣裙 | json（`0.url`） | 随机 explicit 插画（WebP，软件会自动转为 JPEG 保存，直连可用） |
+| NSFW | Purrbot · 猫娘（JPEG）及 14 个动图分类（猫娘 / 百合 / 耽美 / 口交 / 射精 / 性爱 / 后庭 / 舔阴 / 自慰 / 打屁股 / 男性自慰 / 三人行女女女 / 三人行女女男 / 三人行男女男） | json（`link`） | 随机 NSFW 插画或动图（GIF 动图壁纸，直连可用） |
 
 > 所有源均指向第三方站点，图片内容与可用性由对应站点决定；如遇失效或不当内容，欢迎提交 Issue 或 Pull Request。
 
